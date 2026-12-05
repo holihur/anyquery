@@ -9,7 +9,9 @@ import { I18nProvider } from "@/i18n"
 import { AuthProvider } from "@/providers/auth"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { Toaster } from "@/components/ui/sonner"
+import { initCatch } from "./lib/catch"
 
+initCatch()
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {

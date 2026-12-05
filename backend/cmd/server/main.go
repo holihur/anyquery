@@ -12,6 +12,7 @@ import (
 
 	"github.com/anyquery/anyquery/internal/api"
 	"github.com/anyquery/anyquery/internal/auth"
+	"github.com/anyquery/anyquery/internal/catchreport"
 	"github.com/anyquery/anyquery/internal/config"
 	_ "github.com/anyquery/anyquery/internal/connectors/all"
 	"github.com/anyquery/anyquery/internal/store"
@@ -39,9 +40,11 @@ func main() {
 		log.Fatalf("api: %v", err)
 	}
 	defer srv.Close()
+	catch := catchreport.NewFromEnv()
+	catch.Startup("AnyQuery API started")
 	httpSrv := &http.Server{
 		Addr:              cfg.Addr,
-		Handler:           srv.Handler(),
+		Handler:           catch.Wrap(srv.Handler()),
 		ReadHeaderTimeout: 10 * time.Second,
 		ReadTimeout:       60 * time.Second,
 		WriteTimeout:      120 * time.Second,
